@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 20 Apps</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .app-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .app-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .app-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .app-card a {
+            display: inline-block;
+            margin-top: 0.5rem;
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Top 20 Apps of 2025</h1>
+        <p>Explore the most popular apps in different categories</p>
+    </header>
+
+    <main>
+        <div class="app-container" id="appContainer">
+            <!-- Apps will be inserted here dynamically -->
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Top Apps. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Array of top 20 apps
+        const apps = [
+            { name: "WhatsApp", category: "Messaging", img: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg", link: "https://www.whatsapp.com/" },
+            { name: "Instagram", category: "Social Media", img: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg", link: "https://www.instagram.com/" },
+            { name: "Facebook", category: "Social Media", img: "https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg", link: "https://www.facebook.com/" },
+            { name: "YouTube", category: "Video", img: "https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg", link: "https://www.youtube.com/" },
+            { name: "Snapchat", category: "Social Media", img: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c4/Snapchat_logo.svg/1024px-Snapchat_logo.svg.png", link: "https://www.snapchat.com/" },
+            { name: "TikTok", category: "Short Video", img: "https://upload.wikimedia.org/wikipedia/en/6/69/TikTok_logo.svg", link: "https://www.tiktok.com/" },
+            { name: "Spotify", category: "Music", img: "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg", link: "https://www.spotify.com/" },
+            { name: "Telegram", category: "Messaging", img: "https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg", link: "https://telegram.org/" },
+            { name: "Twitter", category: "Social Media", img: "https://upload.wikimedia.org/wikipedia/en/6/60/Twitter_Logo_as_of_2021.svg", link: "https://twitter.com/" },
+            { name: "LinkedIn", category: "Professional", img: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png", link: "https://www.linkedin.com/" },
+            { name: "Netflix", category: "Streaming", img: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg", link: "https://www.netflix.com/" },
+            { name: "Amazon", category: "E-commerce", img: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg", link: "https://www.amazon.com/" },
+            { name: "Google Maps", category: "Navigation", img: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Google_Maps_icon_%282020%29.svg", link: "https://maps.google.com/" },
+            { name: "Gmail", category: "Email", img: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png", link: "https://mail.google.com/" },
+            { name: "Zoom", category: "Video Conference", img: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Zoom_Communications_Logo.svg", link: "https://zoom.us/" },
+            { name: "Google Drive", category: "Cloud Storage", img: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Google_Drive_icon_%282020%29.svg", link: "https://drive.google.com/" },
+            { name: "Paytm", category: "Finance", img: "https://upload.wikimedia.org/wikipedia/commons/5/5d/Paytm_logo.png", link: "https://paytm.com/" },
+            { name: "Snapseed", category: "Photo Editing", img: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Snapseed_icon.png", link: "https://snapseed.online/" },
+            { name: "Adobe Acrobat Reader", category: "Productivity", img: "https://upload.wikimedia.org/wikipedia/commons/8/88/Adobe_Acrobat_DC_icon.svg", link: "https://acrobat.adobe.com/" },
+            { name: "Shazam", category: "Music", img: "https://upload.wikimedia.org/wikipedia/en/3/34/Shazam_logo.svg", link: "https://www.shazam.com/" }
+        ];
+
+        // Get container
+        const container = document.getElementById('appContainer');
+
+        // Create cards dynamically
+        apps.forEach(app => {
+            const card = document.createElement('div');
+            card.className = 'app-card';
+            card.innerHTML = `
+                <img src="${app.img}" alt="${app.name}">
+                <h3>${app.name}</h3>
+                <p>${app.category}</p>
+                <a href="${app.link}" target="_blank">Visit App</a>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+
+</html>
